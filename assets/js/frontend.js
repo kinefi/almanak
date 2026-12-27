@@ -99,4 +99,83 @@
 	}
 	window.addEventListener('scroll', onScroll, { passive: true });
 	onScroll();
+
+	// Lightbox for figure images inside almanac content.
+	const figures = Array.from(document.querySelectorAll('.article-content figure.wp-block-image')).filter((f) => f.querySelector && f.querySelector('img'));
+	if (figures.length && typeof document.createElement === 'function' && document.body) {
+		let overlay = null;
+		let lbImg = null;
+		let lbCap = null;
+		let lbCount = null;
+		let index = 0;
+
+		const show = (next) => {
+			index = (next + figures.length) % figures.length;
+			const fig = figures[index];
+			const img = fig.querySelector('img');
+			const cap = fig.querySelector('figcaption');
+			lbImg.src = img.currentSrc || img.src;
+			lbImg.alt = img.alt || '';
+			lbCap.textContent = cap ? cap.textContent.trim() : (img.alt || '');
+			lbCap.hidden = !lbCap.textContent;
+			lbCount.textContent = (index + 1) + ' / ' + figures.length;
+		};
+
+		const close = () => {
+			if (!overlay) { return; }
+			overlay.hidden = true;
+			document.body.style.overflow = '';
+		};
+
+		const open = (at) => {
+			if (!overlay) {
+				overlay = document.createElement('div');
+				overlay.className = 'almanak-lightbox';
+				overlay.setAttribute('role', 'dialog');
+				overlay.setAttribute('aria-modal', 'true');
+				const bar = document.createElement('div');
+				bar.className = 'almanak-lb-bar';
+				lbCount = document.createElement('span');
+				const nav = document.createElement('div');
+				nav.className = 'almanak-lb-nav';
+				const mkBtn = (label, fn) => {
+					const b = document.createElement('button');
+					b.type = 'button';
+					b.textContent = label;
+					b.addEventListener('click', fn);
+					return b;
+				};
+				if (figures.length > 1) {
+					nav.appendChild(mkBtn('←', () => show(index - 1)));
+					nav.appendChild(mkBtn('→', () => show(index + 1)));
+				}
+				nav.appendChild(mkBtn('✕', close));
+				bar.appendChild(lbCount);
+				bar.appendChild(nav);
+				lbImg = document.createElement('img');
+				lbImg.className = 'almanak-lb-img';
+				lbCap = document.createElement('div');
+				lbCap.className = 'almanak-lb-cap';
+				overlay.appendChild(bar);
+				overlay.appendChild(lbImg);
+				overlay.appendChild(lbCap);
+				overlay.addEventListener('click', (e) => { if (e.target === overlay) { close(); } });
+				document.body.appendChild(overlay);
+				document.addEventListener('keydown', (e) => {
+					if (!overlay || overlay.hidden) { return; }
+					if (e.key === 'Escape') { close(); }
+					else if (e.key === 'ArrowLeft' && figures.length > 1) { show(index - 1); }
+					else if (e.key === 'ArrowRight' && figures.length > 1) { show(index + 1); }
+				});
+			}
+			show(at);
+			overlay.hidden = false;
+			document.body.style.overflow = 'hidden';
+		};
+
+		figures.forEach((fig, i) => {
+			const img = fig.querySelector('img');
+			img.addEventListener('click', () => open(i));
+		});
+	}
 }());

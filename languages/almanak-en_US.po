@@ -691,6 +691,10 @@ msgstr "Example: 13 – 30 January 2026"
 msgid "Özel"
 msgstr "Private"
 
+#: includes/HtmlImport.php
+msgid "Özel HTML olarak korunan öğeler: %s"
+msgstr "Kept as Custom HTML: %s"
+
 #: assets/js/editor.js
 msgid "Özet"
 msgstr "Summary"

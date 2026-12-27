@@ -691,6 +691,10 @@ msgstr ""
 msgid "Özel"
 msgstr ""
 
+#: includes/HtmlImport.php
+msgid "Özel HTML olarak korunan öğeler: %s"
+msgstr ""
+
 #: assets/js/editor.js
 msgid "Özet"
 msgstr ""

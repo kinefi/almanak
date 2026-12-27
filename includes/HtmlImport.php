@@ -80,9 +80,19 @@ final readonly class HtmlImport {
 		if ( ! $map ) {
 			return $html;
 		}
+		$by_slug = [];
+		foreach ( $map as $file => $url ) {
+			$by_slug[ self::slug( rawurldecode( $file ) ) ] = $url;
+		}
 		return (string) preg_replace_callback(
 			'~(href=["\'])(?:https?://[^"\'\s<>]+/)?([^"\'/\s<>#?]+\.html)~i',
-			static fn( array $m ): string => isset( $map[ $m[2] ] ) ? $m[1] . $map[ $m[2] ] : $m[0],
+			static function ( array $m ) use ( $map, $by_slug ): string {
+				if ( isset( $map[ $m[2] ] ) ) {
+					return $m[1] . $map[ $m[2] ];
+				}
+				$slug = self::slug( rawurldecode( $m[2] ) );
+				return isset( $by_slug[ $slug ] ) ? $m[1] . $by_slug[ $slug ] : $m[0];
+			},
 			$html
 		);
 	}
@@ -193,12 +203,18 @@ final readonly class HtmlImport {
 			}
 			if ( $converter->unknown ) {
 				update_post_meta( $id, '_almanak_unknown', $converter->unknown );
+			} else {
+				delete_post_meta( $id, '_almanak_unknown' );
+			}
+			if ( $converter->cover_id > 0 && ! has_post_thumbnail( $id ) ) {
+				set_post_thumbnail( $id, $converter->cover_id );
 			}
 		} else {
 			update_post_meta( $id, self::HTML, wp_slash( $html ) );
 		}
+		$cover = $info['image'] ?: ( $converter ? $converter->cover_url : '' );
 		update_post_meta( $id, self::FILE, wp_slash( $filename ) );
-		update_post_meta( $id, self::IMAGE, esc_url_raw( $info['image'] ) );
+		update_post_meta( $id, self::IMAGE, esc_url_raw( $cover ) );
 		if ( ! $existing ) {
 			update_post_meta( $id, 'almanak_year', $info['year'] );
 		}
@@ -222,7 +238,17 @@ final readonly class HtmlImport {
 		if ( ! is_404() || ! str_contains( $path, '/uploads/' ) || ! preg_match( '/\.html?$/i', $path ) ) {
 			return;
 		}
-		$found = Almanac::find( [ 'numberposts' => 1, 'meta_key' => self::FILE, 'meta_value' => wp_basename( $path ) ] );
+		$base  = wp_basename( $path );
+		$found = Almanac::find( [ 'numberposts' => 1, 'meta_key' => self::FILE, 'meta_value' => $base ] );
+		if ( ! $found ) {
+			$slug = self::slug( rawurldecode( $base ) );
+			foreach ( Almanac::find( [ 'meta_key' => self::FILE ] ) as $post ) {
+				if ( self::slug( rawurldecode( (string) get_post_meta( $post->ID, self::FILE, true ) ) ) === $slug ) {
+					$found = [ $post ];
+					break;
+				}
+			}
+		}
 		if ( $found ) {
 			wp_safe_redirect( (string) get_permalink( $found[0] ), 301 );
 			exit;
@@ -279,6 +305,10 @@ final readonly class HtmlImport {
 								<?php echo esc_html( $result['error'] ); ?>
 							<?php else : ?>
 								<a href="<?php echo esc_url( (string) get_permalink( $result['id'] ) ); ?>"><?php echo esc_html( get_the_title( $result['id'] ) ); ?></a>
+								<?php $unknown = get_post_meta( (int) $result['id'], '_almanak_unknown', true ); ?>
+								<?php if ( is_array( $unknown ) && $unknown ) : ?>
+									— <em><?php echo esc_html( sprintf( /* translators: %s: comma-separated list of HTML tags kept as custom HTML */ __( 'Özel HTML olarak korunan öğeler: %s', 'almanak' ), implode( ', ', array_unique( array_map( 'strval', $unknown ) ) ) ) ); ?></em>
+								<?php endif; ?>
 							<?php endif; ?>
 						</p>
 					<?php endforeach; ?>

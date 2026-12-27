@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0] - 2026-12-27
+
+### Added
+- Images in an almanac open in a lightbox with captions, previous/next and keyboard controls.
+- The converter reads the newer page layout: table cards, chart boxes with their data, `data-q` quarters, "Kaynak" filters and "Kapsam" as the period.
+- The first image of a converted file becomes the featured image when the post has none.
+- The upload results list the parts kept as Custom HTML.
+
+### Changed
+- Links between almanac files and old upload addresses also match when file names differ only in Turkish characters or spacing.
+- External links in the archive open in a new tab.
+- Reading time is cached until the post is saved.
+
+### Fixed
+- `\uXXXX` escapes in chart and archive data are decoded.
+
+Thanks to Efe-Ulas (#1).
+
 ## [0.4.5] - 2026-12-27
 
 ### Changed

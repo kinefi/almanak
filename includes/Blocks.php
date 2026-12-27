@@ -63,13 +63,16 @@ final readonly class Blocks {
 		}
 	}
 
-	/** A small inline subset: bold, italic, links and footnote markers. */
+	/** A small inline subset: bold, italic, code, spans, links and footnote markers. */
 	private static function rich( mixed $value ): string {
 		return wp_kses(
 			(string) $value,
 			[
 				'strong' => [],
 				'em'     => [],
+				'code'   => [],
+				'mark'   => [],
+				'span'   => [ 'class' => true ],
 				'br'     => [],
 				'sup'    => [ 'class' => true, 'data-fn' => true ],
 				'a'      => [ 'href' => true, 'id' => true, 'rel' => true, 'target' => true ],
@@ -212,19 +215,22 @@ final readonly class Blocks {
 				$rows .= self::filter_row( $key, $label, array_combine( $values, $values ), 'theme' === $key ? 'theme-chip' : 'filter-btn' );
 			}
 		}
-		$cards = '';
+		$cards     = '';
+		$site_host = function_exists( 'home_url' ) && function_exists( 'wp_parse_url' ) ? (string) wp_parse_url( home_url(), PHP_URL_HOST ) : '';
 		foreach ( $items as $item ) {
-			$get    = static fn( string $k ): string => (string) ( $item[ $k ] ?? '' );
-			$url    = esc_url( $get( 'url' ) );
-			$pills  = ( '' !== $get( 'rel' ) ? '<span class="arc-type-pill ' . ( str_starts_with( $get( 'rel' ), 'Doğrudan' ) ? 'direct' : 'related' ) . '">' . esc_html( $get( 'rel' ) ) . '</span>' : '' )
+			$get      = static fn( string $k ): string => (string) ( $item[ $k ] ?? '' );
+			$url      = esc_url( $get( 'url' ) );
+			$host     = '' !== $url && function_exists( 'wp_parse_url' ) ? (string) wp_parse_url( $url, PHP_URL_HOST ) : '';
+			$external = '' !== $host && '' !== $site_host && 0 !== strcasecmp( $host, $site_host ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+			$pills    = ( '' !== $get( 'rel' ) ? '<span class="arc-type-pill ' . ( str_starts_with( $get( 'rel' ), 'Doğrudan' ) ? 'direct' : 'related' ) . '">' . esc_html( $get( 'rel' ) ) . '</span>' : '' )
 				. ( '' !== $get( 'author' ) ? '<span class="arc-author-pill">' . esc_html( $get( 'author' ) ) . '</span>' : '' );
-			$data   = '';
+			$data     = '';
 			foreach ( [ 'kind', 'rel', 'theme', 'author' ] as $key ) {
 				$data .= ' data-' . $key . '="' . esc_attr( $get( $key ) ) . '"';
 			}
 			$cards .= '<article class="archive-card"' . $data . '><div class="arc-card-top"><span>' . esc_html( $get( 'date' ) ) . '</span><div class="arc-pill-group">' . $pills . '</div></div>'
-				. '<h4><a class="arc-ext-link" href="' . $url . '">' . esc_html( $get( 'title' ) ) . '</a></h4><p>' . self::rich( $get( 'desc' ) ) . '</p>'
-				. '<a class="arc-jump" href="' . $url . '">' . esc_html__( '→ Yazıyı oku', 'almanak' ) . '</a></article>';
+				. '<h4><a class="arc-ext-link" href="' . $url . '"' . $external . '>' . esc_html( $get( 'title' ) ) . '</a></h4><p>' . self::rich( $get( 'desc' ) ) . '</p>'
+				. '<a class="arc-jump" href="' . $url . '"' . $external . '>' . esc_html__( '→ Yazıyı oku', 'almanak' ) . '</a></article>';
 		}
 		return '<div class="almanak-filterable"><div class="timeline-controls">' . $rows . '</div>' . self::counter( count( $items ) ) . '<div class="archive-grid">' . $cards . '</div></div>';
 	}
