@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.2] - 2026-12-27
+
+### Fixed
+- The update notice no longer says the plugin is not tested with your WordPress version: it now carries the "Tested up to" value of the plugin header.
+
 ## [0.5.1] - 2026-12-27
 
 ### Changed

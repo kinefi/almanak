@@ -103,10 +103,20 @@ final readonly class Updater {
 			'version'      => $release['version'],
 			'url'          => $release['url'],
 			'package'      => $release['package'],
-			'tested'       => '',
+			'tested'       => self::tested(),
 			'icons'        => self::icons(),
 			'requires_php' => '8.3',
 		];
+	}
+
+	/**
+	 * The "Tested up to" line of the installed plugin header; WordPress shows "not tested" when an update offer
+	 * carries none. A patch release of that branch (7.2.1 for "7.2") counts as tested, as on wordpress.org.
+	 */
+	public static function tested(): string {
+		$tested  = get_file_data( ALMANAK_PLUGIN_FILE, [ 'tested' => 'Tested up to' ] )['tested'];
+		$current = wp_get_wp_version();
+		return '' !== $tested && str_starts_with( $current, $tested . '.' ) ? $current : $tested;
 	}
 
 	/** Shown on the Updates screen; served from the installed plugin. */
@@ -132,6 +142,7 @@ final readonly class Updater {
 			'homepage'      => 'https://github.com/' . self::REPO,
 			'icons'         => self::icons(),
 			'requires_php'  => '8.3',
+			'tested'        => self::tested(),
 			'download_link' => $release['package'],
 			'sections'      => [
 				'changelog' => '<pre style="white-space: pre-wrap;">' . esc_html( $release['notes'] ) . '</pre>',
