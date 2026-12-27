@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.1] - 2026-12-27
+
+### Changed
+- README rewritten in English and Turkish: features, installation, things to know, updates and development.
+- Badges for the latest release, tests, security checks, requirements and license.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added
