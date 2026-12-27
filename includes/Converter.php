@@ -21,7 +21,9 @@ final class Converter {
 	/** @var string[] */
 	public array $unknown = [];
 	/** @var array<string, string> */
-	public array $fields = [ 'title' => '', 'excerpt' => '', 'kicker' => '', 'period' => '', 'publisher' => '' ];
+	public array $fields   = [ 'title' => '', 'excerpt' => '', 'kicker' => '', 'period' => '', 'publisher' => '' ];
+	public int $cover_id   = 0;
+	public string $cover_url = '';
 
 	/** @param callable(string, string): array{0: int, 1: string} $store_image Saves a data: URI, returns ID and address. */
 	public function __construct( private $store_image ) {}
@@ -72,7 +74,7 @@ final class Converter {
 		foreach ( $this->all( 'hero-meta-bar' ) as $bar ) {
 			foreach ( $this->elements( $bar ) as $span ) {
 				$text = $this->text( $span );
-				if ( preg_match( '/^(İnceleme Dönemi|Dönem):\s*(.+)$/u', $text, $m ) ) {
+				if ( preg_match( '/^(İnceleme Dönemi|Dönem|Kapsam):\s*(.+)$/u', $text, $m ) ) {
 					$this->fields['period'] = $m[2];
 				} elseif ( preg_match( '/^(Yayın|Hazırlayan):\s*(.+)$/u', $text, $m ) ) {
 					$this->fields['publisher'] = $m[2];
@@ -210,10 +212,10 @@ final class Converter {
 		if ( $this->has( $e, 'kpi-grid' ) ) {
 			return self::block( 'almanak/stats', [], trim( implode( '', array_map( fn( DOMElement $c ): string => $this->stat( $c ), $this->all( 'kpi-card', $e ) ) ) ) );
 		}
-		if ( $this->has( $e, 'table-wrap' ) ) {
+		if ( $this->has( $e, 'table-wrap' ) || $this->has( $e, 'table-card' ) ) {
 			return $this->table( $e );
 		}
-		if ( $this->has( $e, 'chart-panel' ) ) {
+		if ( $this->has( $e, 'chart-panel' ) || $this->has( $e, 'chart-box' ) ) {
 			return $this->chart();
 		}
 		if ( $this->has( $e, 'timeline-list' ) ) {
@@ -236,7 +238,7 @@ final class Converter {
 			return self::block( 'almanak/notes', [ 'items' => $notes ] );
 		}
 		// Filter bars, counters and the archive cards are drawn by the blocks themselves.
-		if ( $this->has( $e, 'timeline-controls' ) || $this->has( $e, 'timeline-status' ) || $this->has( $e, 'filter-row' ) || $this->has( $e, 'archive-card' ) ) {
+		if ( $this->has( $e, 'timeline-controls' ) || $this->has( $e, 'timeline-status' ) || $this->has( $e, 'archive-count-note' ) || $this->has( $e, 'filter-row' ) || $this->has( $e, 'archive-card' ) ) {
 			return $this->has( $e, 'archive-card' ) && $section && $this->is_first_card( $e, $section ) && ! $this->first( 'archive-grid', $section ) ? $this->archive( $e, $section ) : '';
 		}
 		$this->unknown[] = $tag . ( $e->getAttribute( 'class' ) ? '.' . $e->getAttribute( 'class' ) : '' );
@@ -256,6 +258,10 @@ final class Converter {
 		$id  = 0;
 		if ( str_starts_with( $url, 'data:' ) ) {
 			[ $id, $url ] = ( $this->store_image )( $url, $img->getAttribute( 'alt' ) );
+		}
+		if ( '' === $this->cover_url && '' !== $url ) {
+			$this->cover_id  = $id;
+			$this->cover_url = $url;
 		}
 		$badge   = $this->inner( $this->first( 'photo-tag-badge', $figure ) );
 		$caption = $this->inner( $this->first( 'photo-caption-text', $figure ) );
@@ -326,9 +332,9 @@ final class Converter {
 		return self::block(
 			'almanak/table',
 			[
-				'kicker'   => $this->text( $this->first( 'table-kicker', $wrap ) ),
-				'caption'  => $this->text( $this->first( 'table-caption', $wrap ) ),
-				'tag'      => $this->text( $this->first( 'table-masthead-tag', $wrap ) ),
+				'kicker'   => $this->text( $this->first( 'table-kicker', $wrap ) ?? $this->first( 'table-masthead-kicker', $wrap ) ),
+				'caption'  => $this->text( $this->first( 'table-caption', $wrap ) ?? $this->first( 'table-card-header', $wrap ) ),
+				'tag'      => $this->text( $this->first( 'table-masthead-tag', $wrap ) ?? $this->first( 'table-masthead-badge', $wrap ) ),
 				'footnote' => $this->inner( $this->first( 'table-footnote', $wrap ) ),
 				'numbered' => $numbered,
 			],
@@ -336,8 +342,20 @@ final class Converter {
 		);
 	}
 
+	private static function color_tone( string $raw ): string {
+		foreach ( [ 'crimson', 'slate', 'amber', 'olive' ] as $tone ) {
+			if ( str_contains( $raw, $tone ) ) {
+				return $tone;
+			}
+		}
+		if ( str_contains( $raw, 'accent' ) || str_contains( $raw, 'violet' ) ) {
+			return 'crimson';
+		}
+		return 'slate';
+	}
+
 	private function chart(): string {
-		$charts = JsData::constant( $this->script, 'CHARTS' );
+		$charts = JsData::constant( $this->script, 'CHARTS' ) ?? JsData::constant( $this->script, 'chartData' );
 		if ( ! is_array( $charts ) ) {
 			$this->unknown[] = 'chart';
 			return '';
@@ -351,6 +369,9 @@ final class Converter {
 
 		$tabs = [];
 		foreach ( $charts as $key => $c ) {
+			if ( ! is_array( $c ) ) {
+				continue;
+			}
 			$paired = ! empty( $c['paired'] );
 			$min    = 0;
 			$max    = (float) ( $c['max'] ?? ( $paired ? $paired_max : 0 ) );
@@ -359,23 +380,65 @@ final class Converter {
 				$max = (float) $m[1] + (float) $m[2];
 			}
 			$rows = [];
-			foreach ( $c['items'] ?? [] as $item ) {
-				if ( $paired ) {
-					$format = static fn( float $v ): string => $v >= 1000 ? number_format( $v / 1000, 1, ',', '.' ) . 'B' : '%' . number_format( $v, 1, ',', '.' );
-					$rows[] = [ 'label' => $item['l'], 'value' => (string) $item['a'], 'value2' => (string) $item['b'], 'text' => $format( (float) $item['b'] ), 'sub' => $format( (float) $item['a'] ), 'tone' => 'crimson' ];
-				} else {
-					$rows[] = [ 'label' => $item['l'], 'value' => (string) $item['v'], 'value2' => '', 'text' => (string) ( $item['txt'] ?? $item['v'] ), 'sub' => '–' === ( $item['sub'] ?? '' ) ? '' : (string) ( $item['sub'] ?? '' ), 'tone' => (string) ( $item['c'] ?? 'slate' ) ];
+			if ( is_array( $c['rows'] ?? null ) ) {
+				foreach ( $c['rows'] as $item ) {
+					if ( ! is_array( $item ) ) {
+						continue;
+					}
+					if ( isset( $item['pct'] ) ) {
+						$value = (string) $item['pct'];
+						$text  = (string) ( $item['val'] ?? $item['text'] ?? $item['pct'] );
+						if ( 0.0 === $max ) {
+							$max = 100.0;
+						}
+					} else {
+						$value = (string) ( $item['val'] ?? $item['v'] ?? 0 );
+						$text  = (string) ( $item['text'] ?? $item['txt'] ?? $value );
+						if ( isset( $item['max'] ) && (float) $item['max'] > $max ) {
+							$max = (float) $item['max'];
+						}
+					}
+					$rows[] = [
+						'label'  => (string) ( $item['label'] ?? $item['l'] ?? '' ),
+						'value'  => $value,
+						'value2' => '',
+						'text'   => $text,
+						'sub'    => '–' === ( $item['sub'] ?? '' ) ? '' : (string) ( $item['sub'] ?? '' ),
+						'tone'   => self::color_tone( (string) ( $item['color'] ?? $item['c'] ?? 'slate' ) ),
+					];
+				}
+			} else {
+				foreach ( $c['items'] ?? [] as $item ) {
+					if ( $paired ) {
+						$format = static fn( float $v ): string => $v >= 1000 ? number_format( $v / 1000, 1, ',', '.' ) . 'B' : '%' . number_format( $v, 1, ',', '.' );
+						$rows[] = [ 'label' => $item['l'], 'value' => (string) $item['a'], 'value2' => (string) $item['b'], 'text' => $format( (float) $item['b'] ), 'sub' => $format( (float) $item['a'] ), 'tone' => 'crimson' ];
+					} else {
+						$rows[] = [ 'label' => $item['l'], 'value' => (string) $item['v'], 'value2' => '', 'text' => (string) ( $item['txt'] ?? $item['v'] ), 'sub' => '–' === ( $item['sub'] ?? '' ) ? '' : (string) ( $item['sub'] ?? '' ), 'tone' => (string) ( $item['c'] ?? 'slate' ) ];
+					}
 				}
 			}
-			preg_match_all( '~var\(--(slate|amber|olive|accent)\)"></span>(.*?)</span>~s', (string) ( $c['legend'] ?? '' ), $legend, PREG_SET_ORDER );
+			$legend_items = [];
+			if ( is_array( $c['legend'] ?? null ) ) {
+				foreach ( $c['legend'] as $l ) {
+					if ( is_array( $l ) ) {
+						$legend_items[] = [
+							'tone' => self::color_tone( (string) ( $l['color'] ?? $l['tone'] ?? 'slate' ) ),
+							'text' => trim( wp_strip_all_tags( (string) ( $l['label'] ?? $l['text'] ?? '' ) ) ),
+						];
+					}
+				}
+			} else {
+				preg_match_all( '~var\(--(slate|amber|olive|accent|violet)\)"></span>(.*?)</span>~s', (string) ( $c['legend'] ?? '' ), $legend, PREG_SET_ORDER );
+				$legend_items = array_map( static fn( array $l ): array => [ 'tone' => self::color_tone( $l[1] ), 'text' => trim( wp_strip_all_tags( $l[2] ) ) ], $legend );
+			}
 			$note = (string) ( $c['note'] ?? '' );
 			$tabs[] = [
 				'name'   => $buttons[ $key ] ?? $key,
-				'title'  => (string) ( $c['title'] ?? '' ),
+				'title'  => (string) ( $c['title'] ?? $c['heading'] ?? '' ),
 				'note'   => $note,
 				'min'    => (string) $min,
 				'max'    => (string) $max,
-				'legend' => array_map( static fn( array $l ): array => [ 'tone' => 'accent' === $l[1] ? 'crimson' : $l[1], 'text' => trim( strip_tags( $l[2] ) ) ], $legend ),
+				'legend' => $legend_items,
 				'rows'   => $rows,
 			];
 		}
@@ -419,10 +482,11 @@ final class Converter {
 				}
 			}
 			$topic   = $item->getAttribute( 'data-topic' );
+			$quarter = $item->getAttribute( 'data-quarter' ) ?: $item->getAttribute( 'data-q' );
 			$events .= self::block(
 				'almanak/event',
 				[
-					'quarter'   => (int) ltrim( $item->getAttribute( 'data-quarter' ), 'q' ),
+					'quarter'   => (int) ltrim( strtolower( $quarter ), 'q' ),
 					'dateLabel' => $this->text( $this->first( 'tl-date', $item ) ),
 					'topic'     => $this->text( $this->first( 'tl-tag', $item ) ),
 					'group'     => $groups[ $topic ] ?? $topic,
@@ -474,7 +538,7 @@ final class Converter {
 	}
 
 	private function archive( DOMElement $at, ?DOMElement $section ): string {
-		$items = JsData::constant( $this->script, 'ARCHIVE_ARTICLES' );
+		$items = JsData::constant( $this->script, 'ARCHIVE_ARTICLES' ) ?? JsData::constant( $this->script, 'archiveItems' );
 		if ( ! is_array( $items ) ) {
 			$items = [];
 			foreach ( $this->all( 'archive-card', $section ?? $at ) as $card ) {
@@ -500,7 +564,7 @@ final class Converter {
 			}
 		}
 
-		$roles = [ 'Tema' => 'theme', 'Tür' => 'kind', 'Kategori' => 'kind', 'Kapsam' => 'rel', 'İlgililik' => 'rel' ];
+		$roles = [ 'Tema' => 'theme', 'Tür' => 'kind', 'Kategori' => 'kind', 'Kaynak' => 'kind', 'Kapsam' => 'rel', 'İlgililik' => 'rel' ];
 		$map   = [];
 		foreach ( $section ? $this->filters( $section ) : [] as $key => $filter ) {
 			$role = $roles[ rtrim( $filter['label'], ':' ) ] ?? '';

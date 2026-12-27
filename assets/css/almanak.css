@@ -286,3 +286,14 @@ html.almanak-page[data-theme="dark"] th { background: #262a34; color: #f5f2eb; }
 .almanak-page .almanak-adjacent span { font-size: 0.8rem; color: var(--ink-muted); }
 .almanak-page .almanak-adjacent .almanak-next { grid-column: 2; text-align: right; }
 @media (max-width: 600px) { .almanak-page .almanak-adjacent { grid-template-columns: 1fr; } .almanak-page .almanak-adjacent .almanak-next { grid-column: 1; } }
+
+/* Lightbox */
+.almanak-page .article-content figure.wp-block-image img { cursor: zoom-in; }
+.almanak-lightbox { position: fixed; inset: 0; z-index: 99999; background: rgba(12, 13, 16, 0.92); color: #f2efe9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
+.almanak-lightbox[hidden] { display: none; }
+.almanak-lb-bar { width: min(1040px, 100%); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono, monospace); font-size: 0.78rem; color: #cbc5bb; }
+.almanak-lb-nav { display: flex; gap: 8px; }
+.almanak-lb-nav button { background: #232730; color: #f2efe9; border: 1px solid #3c4250; border-radius: 6px; padding: 5px 11px; font: inherit; cursor: pointer; }
+.almanak-lb-nav button:hover { background: #8c1d24; border-color: #8c1d24; }
+.almanak-lb-img { max-width: min(1040px, 100%); max-height: 74vh; object-fit: contain; border-radius: 4px; }
+.almanak-lb-cap { width: min(1040px, 100%); font-size: 0.9rem; line-height: 1.5; color: #dcd7ce; text-align: center; }

@@ -109,4 +109,5 @@ T = {
     '← Önceki almanak': '← Previous almanac', 'Sonraki almanak →': 'Next almanac →', 'Önceki ve sonraki almanak': 'Previous and next almanac',
     'Diğer almanaklar': 'Other almanacs',
     '%s Almanakları': '%s Almanacs',
+    'Özel HTML olarak korunan öğeler: %s': 'Kept as Custom HTML: %s',
 }

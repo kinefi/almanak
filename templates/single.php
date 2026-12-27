@@ -35,7 +35,7 @@ require __DIR__ . '/header.php';
 					<span><strong><?php esc_html_e( 'Dipnot:', 'almanak' ); ?></strong> <?php echo esc_html( (string) Page::footnote_count( $almanak_post->ID ) ); ?></span>
 				<?php endif; ?>
 				<span><strong><?php esc_html_e( 'Okuma Süresi:', 'almanak' ); ?></strong>
-					<?php /* translators: %d: minutes */ echo esc_html( sprintf( __( '~%d dk', 'almanak' ), Page::reading_minutes( $almanak_post->post_content ) ) ); ?></span>
+					<?php /* translators: %d: minutes */ echo esc_html( sprintf( __( '~%d dk', 'almanak' ), Page::reading_minutes( $almanak_post->post_content, $almanak_post->ID ) ) ); ?></span>
 			</div>
 		<?php endif; ?>
 	</div>

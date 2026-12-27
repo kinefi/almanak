@@ -16,6 +16,12 @@ final readonly class Page {
 		add_action( 'wp_enqueue_scripts', [ $this, 'assets' ], PHP_INT_MAX );
 		add_filter( 'the_content', [ $this, 'embed' ], 30 );
 		add_filter( 'body_class', [ $this, 'body_class' ] );
+		add_action( 'save_post_post', [ $this, 'clear_reading_cache' ] );
+	}
+
+	/** Clears cached reading time whenever an almanac post is updated. */
+	public function clear_reading_cache( int $post_id ): void {
+		delete_post_meta( $post_id, '_almanak_minutes' );
 	}
 
 	/** Whether this request is drawn with the almanac's own full-page design. */
@@ -208,10 +214,20 @@ final readonly class Page {
 		return $toc;
 	}
 
-	public static function reading_minutes( string $post_content ): int {
+	public static function reading_minutes( string $post_content, int $post_id = 0 ): int {
+		if ( $post_id > 0 ) {
+			$cached = (int) get_post_meta( $post_id, '_almanak_minutes', true );
+			if ( $cached > 0 ) {
+				return $cached;
+			}
+		}
 		// Card texts live in block attributes, so the rendered page is what gets counted.
-		$words = preg_split( '/\s+/u', trim( wp_strip_all_tags( str_replace( '<', ' <', do_blocks( $post_content ) ) ) ), -1, PREG_SPLIT_NO_EMPTY );
-		return max( 1, (int) ceil( count( $words ?: [] ) / 200 ) );
+		$words   = preg_split( '/\s+/u', trim( wp_strip_all_tags( str_replace( '<', ' <', do_blocks( $post_content ) ) ) ), -1, PREG_SPLIT_NO_EMPTY );
+		$minutes = max( 1, (int) ceil( count( $words ?: [] ) / 200 ) );
+		if ( $post_id > 0 ) {
+			update_post_meta( $post_id, '_almanak_minutes', $minutes );
+		}
+		return $minutes;
 	}
 
 	public static function footnote_count( int $post_id ): int {

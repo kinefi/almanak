@@ -96,9 +96,17 @@ final class JsData {
 				++$this->at;
 				break;
 			}
-			if ( '\\' === $c ) {
+			if ( '\\' === $c && $this->at + 1 < $length ) {
 				$c = $this->src[ ++$this->at ];
-				$c = [ 'n' => "\n", 't' => "\t" ][ $c ] ?? $c;
+				if ( 'u' === $c && $this->at + 4 < $length && ctype_xdigit( substr( $this->src, $this->at + 1, 4 ) ) ) {
+					$decoded = json_decode( '"\\u' . substr( $this->src, $this->at + 1, 4 ) . '"' );
+					if ( is_string( $decoded ) ) {
+						$out      .= $decoded;
+						$this->at += 4;
+						continue;
+					}
+				}
+				$c = [ 'n' => "\n", 'r' => "\r", 't' => "\t" ][ $c ] ?? $c;
 			}
 			$out .= $c;
 		}

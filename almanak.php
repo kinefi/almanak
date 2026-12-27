@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/kinefi/almanak
  * Update URI:        https://github.com/kinefi/almanak
  * Description:       Yıllık almanak dosyaları: "Almanak" kategorisinde yazılar, hazır bölüm iskeleti, sayı kartları, tablo, kronoloji ve kart blokları, tam sayfa tasarım ve almanak dizini.
- * Version:           0.4.5
+ * Version:           0.5.0
  * Requires at least: 7.0
  * Tested up to:      7.2
  * Requires PHP:      8.3
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALMANAK_VERSION', '0.4.5' );
+define( 'ALMANAK_VERSION', '0.5.0' );
 define( 'ALMANAK_PLUGIN_FILE', __FILE__ );
 define( 'ALMANAK_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ALMANAK_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

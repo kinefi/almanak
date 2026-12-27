@@ -4,7 +4,7 @@ import pathlib
 import re
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'css'
-source = re.sub(r'/\*.*?\*/', '', (root / 'almanak.css').read_text(), flags=re.S)
+source = re.sub(r'/\*.*?\*/', '', (root / 'almanak.css').read_text(encoding='utf-8'), flags=re.S)
 # The theme owns the page, so everything around the content is left out.
 CHROME = re.compile(r'body|\*|progress|site-header|header-|brand|btn-|\.hero(?!-lead)|kicker-(pill|meta)|layout-grid|toc-rail|toc-title|toc-list|toc-sub|toc-sibling|toc-archive|site-footer|footer-|almanak-dir|comment')
 
@@ -67,5 +67,13 @@ body.almanak-single :is(.post-navigation, .wp-block-post-navigation-link) { disp
 .almanak-embed .chart-body { padding-top: 16px; }
 .almanak-embed.almanak-embed button.chart-tab.chart-tab, .almanak-embed.almanak-embed button.filter-btn.filter-btn, .almanak-embed.almanak-embed button.theme-chip.theme-chip { background: transparent; color: inherit; border: 1px solid var(--border-strong); font-family: inherit; text-decoration: none; cursor: pointer; }
 .almanak-embed.almanak-embed button.chart-tab.active, .almanak-embed.almanak-embed button.filter-btn.active, .almanak-embed.almanak-embed button.theme-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.almanak-lightbox { position: fixed; inset: 0; z-index: 99999; background: rgba(12, 13, 16, 0.92); color: #f2efe9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
+.almanak-lightbox[hidden] { display: none; }
+.almanak-lb-bar { width: min(1040px, 100%); display: flex; justify-content: space-between; align-items: center; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.78rem; color: #cbc5bb; }
+.almanak-lb-nav { display: flex; gap: 8px; }
+.almanak-lb-nav button { background: #232730; color: #f2efe9; border: 1px solid #3c4250; border-radius: 6px; padding: 5px 11px; font: inherit; cursor: pointer; }
+.almanak-lb-nav button:hover { background: #8c1d24; border-color: #8c1d24; }
+.almanak-lb-img { max-width: min(1040px, 100%); max-height: 74vh; object-fit: contain; border-radius: 4px; }
+.almanak-lb-cap { width: min(1040px, 100%); font-size: 0.9rem; line-height: 1.5; color: #dcd7ce; text-align: center; }
 """
-(root / 'embed.css').write_text(BASE + convert(source) + TAIL)
+(root / 'embed.css').write_text(BASE + convert(source) + TAIL, encoding='utf-8', newline='\n')
