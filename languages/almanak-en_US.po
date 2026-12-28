@@ -63,6 +63,10 @@ msgstr "Open the almanac directory"
 msgid "Almanak görünümü"
 msgstr "Almanac appearance"
 
+#: includes/Almanac.php
+msgid "Almanak kategorisi"
+msgstr "Almanac category"
+
 #: assets/js/editor.js
 msgid "Almanak künyesi"
 msgstr "Almanac details"
@@ -162,6 +166,10 @@ msgstr "This almanac is shown from the uploaded HTML file; the text here does no
 #: includes/HtmlImport.php
 msgid "Bu işlem için yetkiniz yok."
 msgstr "You are not allowed to do this."
+
+#: includes/Almanac.php
+msgid "Bu kategorideki ve alt kategorilerindeki yazılar almanaktır. Kategoriyi değiştirmek yazıları taşımaz; eski kategoride kalanlar almanak sayılmaz."
+msgstr "Posts in this category and its subcategories are almanacs. Changing the category does not move posts; those left in the old one are no longer almanacs."
 
 #: assets/js/editor.js
 msgid "Bölüm"

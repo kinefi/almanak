@@ -9,7 +9,7 @@
 ![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777bb4?logo=php&logoColor=white)
 [![Lisans: GPL v3](https://img.shields.io/badge/Lisans-GPLv3-blue)](LICENSE)
 
-Yıllık almanakları hazırlayıp yayımlamak için WordPress eklentisi. Her almanak "Almanak" kategorisinde normal bir yazıdır; bölüm, sayı kartı, tablo, grafik, kronoloji ve arşiv bloklarıyla yazılır, `/almanaklar/` adresindeki dizinde listelenir. Hazır HTML almanaklar düzenlenebilir yazılara dönüştürülebilir.
+Yıllık almanakları hazırlayıp yayımlamak için WordPress eklentisi. Her almanak "Almanak" kategorisinde (ya da seçtiğiniz kategoride) veya alt kategorilerinde normal bir yazıdır; bölüm, sayı kartı, tablo, grafik, kronoloji ve arşiv bloklarıyla yazılır, `/almanaklar/` adresindeki dizinde listelenir. Hazır HTML almanaklar düzenlenebilir yazılara dönüştürülebilir.
 
 > **Durum:** yazma, HTML dönüştürme, dizin, iki görünüm ve görsel büyütme çalışıyor. Değişiklikler için [CHANGELOG](CHANGELOG.md).
 
@@ -20,7 +20,7 @@ Yıllık almanakları hazırlayıp yayımlamak için WordPress eklentisi. Her al
 - **Bloklar:** bölüm, sayı kartları, tablo, grafik, kronoloji, kart ızgarası, okuma, arşiv, dipnotlar ve dizin. Kronoloji ve arşivde filtreleme ve arama yapılabilir.
 - **HTML yükleme:** dosyaları ortam kütüphanesinden ya da bilgisayarınızdan seçip düzenlenebilir bloklara dönüştürün veya sayfayı olduğu gibi bırakın. Tanınmayan parçalar "Özel HTML" olarak kalır ve sonuçta listelenir.
 - **Eski adresler:** dönüştürülen dosyaların birbirine bağlantıları yenilenir, eski yükleme adresleri yazıya yönlendirilir (301).
-- **Dizin:** `/almanaklar/` sayfası kendiliğinden oluşur. Editörler orada yayımlanmamış almanakları da etiketli olarak görür.
+- **Dizin:** `/almanaklar/` sayfası kendiliğinden oluşur. En üstte kategori açıklaması (içindeki banner ile) gösterilir. Editörler orada yayımlanmamış almanakları da etiketli olarak görür.
 - **Okuma:** bölüm menüsü, başlığın altında o yılın diğer almanakları, önceki ve sonraki bağlantıları, görseller için büyütme penceresi.
 - **Görünüm:** site teması (varsayılan) ya da Almanak tasarımı; tüm site için veya almanak başına. Fontlar temadan gelir.
 - **Güncelleme bildirimi:** WordPress, GitHub'daki yeni sürümleri **Eklentiler** ekranında sunar ([Güncellemeler](#güncellemeler)).
@@ -40,6 +40,7 @@ Yıllık almanakları hazırlayıp yayımlamak için WordPress eklentisi. Her al
 
 ## Bilinmesi gerekenler
 
+- Almanak kategorisi **Ayarlar → Okuma** altından değiştirilebilir. Değiştirmek yazıları taşımaz.
 - Almanaklar ana sayfada görünmez; **Ayarlar → Okuma** altından açılabilir.
 - Almanaklarda yazar ve tarih gösterilmez.
 - HTML yalnızca "filtrelenmemiş HTML" (`unfiltered_html`) yetkisi olanlar tarafından yüklenebilir.

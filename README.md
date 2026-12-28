@@ -9,7 +9,7 @@
 ![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777bb4?logo=php&logoColor=white)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE)
 
-A WordPress plugin for writing and publishing yearly almanacs. Every almanac is an ordinary post in the "Almanak" category, built with blocks for sections, stat cards, tables, charts, chronologies and archives, and listed in a directory at `/almanaklar/`. Ready-made HTML almanacs can be turned into editable posts.
+A WordPress plugin for writing and publishing yearly almanacs. Every almanac is an ordinary post in the "Almanak" category (or one you choose) or its subcategories, built with blocks for sections, stat cards, tables, charts, chronologies and archives, and listed in a directory at `/almanaklar/`. Ready-made HTML almanacs can be turned into editable posts.
 
 > **Status:** writing, HTML conversion, the directory, the two appearances and the lightbox work. Changes are listed in the [CHANGELOG](CHANGELOG.md).
 
@@ -20,7 +20,7 @@ A WordPress plugin for writing and publishing yearly almanacs. Every almanac is 
 - **Blocks:** section, stat cards, table, chart, chronology, card grid, reading, archive, notes and directory. Chronologies and archives can be filtered and searched.
 - **HTML upload:** pick files from the media library or your computer and convert them into editable blocks, or keep a page as it is. Parts that are not recognised stay as Custom HTML and are listed in the result.
 - **Old addresses:** links between the converted files are rewritten, and old upload addresses redirect (301) to the post.
-- **Directory:** the `/almanaklar/` page is created automatically. Editors also see unpublished almanacs there, labelled.
+- **Directory:** the `/almanaklar/` page is created automatically. The category description (and a banner in it) is shown at the top. Editors also see unpublished almanacs there, labelled.
 - **Reading:** a section menu, the other almanacs of the year under the title, previous and next links, and a lightbox for images.
 - **Appearance:** your site theme (default) or the almanac design, site-wide or per almanac. Fonts come from the theme.
 - **Update notices:** WordPress offers new GitHub releases on the **Plugins** screen ([Updates](#updates)).
@@ -40,6 +40,7 @@ A WordPress plugin for writing and publishing yearly almanacs. Every almanac is 
 
 ## Good to know
 
+- The almanac category can be changed under **Settings → Reading**. Changing it does not move posts.
 - Almanacs are hidden from the home page. You can show them under **Settings → Reading**.
 - Author and date are not shown on almanacs.
 - Only users with the `unfiltered_html` capability can upload HTML.

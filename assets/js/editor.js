@@ -215,7 +215,7 @@
 			categories: s('core/editor').getEditedPostAttribute('categories') || [],
 		}), []);
 		const { editPost } = useDispatch('core/editor');
-		if (type !== 'post' || !categories.includes(window.almanakCategory) || !meta) {
+		if (type !== 'post' || !categories.some((id) => window.almanakCategories.includes(id)) || !meta) {
 			return null;
 		}
 		const input = (key, label, help) => el(TextControl, {

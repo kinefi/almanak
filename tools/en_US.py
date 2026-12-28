@@ -1,6 +1,7 @@
 # English translations, keyed by the Turkish source string.
 T = {
-    'Almanak Yükle': 'Upload Almanac', 'Almanak Ekle': 'Add Almanac', 'UTF-8 bir HTML dosyası değil.': 'Not a UTF-8 HTML file.',
+    'Almanak Yükle': 'Upload Almanac', 'Almanak kategorisi': 'Almanac category',
+    'Bu kategorideki ve alt kategorilerindeki yazılar almanaktır. Kategoriyi değiştirmek yazıları taşımaz; eski kategoride kalanlar almanak sayılmaz.': 'Posts in this category and its subcategories are almanacs. Changing the category does not move posts; those left in the old one are no longer almanacs.', 'Almanak Ekle': 'Add Almanac', 'UTF-8 bir HTML dosyası değil.': 'Not a UTF-8 HTML file.',
     'Bu işlem için yetkiniz yok.': 'You are not allowed to do this.',
     'Dosya yüklenemedi (boyut sınırı aşılmış olabilir).': 'The file could not be uploaded (it may exceed the size limit).',
     'Hazır HTML almanaklarını ortam kütüphanesinden ya da bilgisayarınızdan seçin. Her biri olduğu gibi yayımlanır ve dizine eklenir. Aynı adlı dosyayı yeniden eklerseniz almanak güncellenir.': 'Choose ready-made HTML almanacs from the media library or your computer. Each is published as it is and added to the directory. Adding a file with the same name again updates the almanac.',

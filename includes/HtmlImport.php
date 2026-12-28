@@ -195,7 +195,7 @@ final readonly class HtmlImport {
 			return $id;
 		}
 		$categories = array_diff( wp_get_post_categories( $id ), [ (int) get_option( 'default_category' ) ] );
-		wp_set_post_categories( $id, array_values( array_unique( array_merge( $categories, [ Almanac::category() ] ) ) ) );
+		wp_set_post_categories( $id, array_values( array_unique( array_merge( $categories, Almanac::is( (int) $id ) ? [] : [ Almanac::category() ] ) ) ) );
 		if ( $convert ) {
 			delete_post_meta( $id, self::HTML );
 			foreach ( [ 'kicker', 'period', 'publisher' ] as $key ) {

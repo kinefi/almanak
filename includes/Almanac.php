@@ -40,8 +40,15 @@ final class Almanac {
 		return (int) get_option( self::CATEGORY );
 	}
 
+	/** The almanac category and its subcategories. */
+	public static function categories(): array {
+		$id       = self::category();
+		$children = $id ? get_term_children( $id, 'category' ) : [];
+		return $id ? array_merge( [ $id ], is_array( $children ) ? array_map( 'intval', $children ) : [] ) : [];
+	}
+
 	public static function is( int $post_id ): bool {
-		return 'post' === get_post_type( $post_id ) && self::category() > 0 && has_category( self::category(), $post_id );
+		return 'post' === get_post_type( $post_id ) && self::category() > 0 && has_category( self::categories(), $post_id );
 	}
 
 	/** Whether a single almanac is being shown. */
@@ -51,7 +58,7 @@ final class Almanac {
 
 	/** Almanacs matching the extra query arguments. */
 	public static function find( array $args = [] ): array {
-		return get_posts( $args + [ 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 'category__in' => [ self::category() ] ] );
+		return get_posts( $args + [ 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 'category__in' => self::categories() ] );
 	}
 
 	/** Address of the directory page. */
@@ -157,7 +164,7 @@ final class Almanac {
 			}
 		}
 		if ( in_array( $query->get( 'post_type' ), [ '', 'post' ], true ) ) {
-			$query->set( 'category__not_in', array_merge( (array) $query->get( 'category__not_in' ), [ self::category() ] ) );
+			$query->set( 'category__not_in', array_merge( (array) $query->get( 'category__not_in' ), self::categories() ) );
 		}
 	}
 
@@ -283,7 +290,32 @@ final class Almanac {
 		];
 	}
 
+	/** Keeps the old choice for anything but a real category; the default one would turn every post into an almanac. */
+	public function sanitize_category( mixed $value ): int {
+		$id = absint( $value );
+		return $id && (int) get_option( 'default_category' ) !== $id && term_exists( $id, 'category' ) ? $id : self::category();
+	}
+
 	public function register_setting(): void {
+		register_setting( 'reading', self::CATEGORY, [ 'type' => 'integer', 'sanitize_callback' => [ $this, 'sanitize_category' ] ] );
+		add_settings_field(
+			self::CATEGORY,
+			__( 'Almanak kategorisi', 'almanak' ),
+			static function (): void {
+				wp_dropdown_categories(
+					[
+						'name'         => self::CATEGORY,
+						'id'           => self::CATEGORY,
+						'selected'     => self::category(),
+						'hierarchical' => true,
+						'hide_empty'   => false,
+						'exclude'      => [ (int) get_option( 'default_category' ) ],
+					]
+				);
+				echo '<p class="description">' . esc_html__( 'Bu kategorideki ve alt kategorilerindeki yazılar almanaktır. Kategoriyi değiştirmek yazıları taşımaz; eski kategoride kalanlar almanak sayılmaz.', 'almanak' ) . '</p>';
+			},
+			'reading'
+		);
 		register_setting( 'reading', self::IN_HOME, [ 'type' => 'boolean', 'default' => false, 'sanitize_callback' => 'rest_sanitize_boolean' ] );
 		add_settings_field(
 			self::IN_HOME,

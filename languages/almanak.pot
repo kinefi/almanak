@@ -63,6 +63,10 @@ msgstr ""
 msgid "Almanak görünümü"
 msgstr ""
 
+#: includes/Almanac.php
+msgid "Almanak kategorisi"
+msgstr ""
+
 #: assets/js/editor.js
 msgid "Almanak künyesi"
 msgstr ""
@@ -161,6 +165,10 @@ msgstr ""
 
 #: includes/HtmlImport.php
 msgid "Bu işlem için yetkiniz yok."
+msgstr ""
+
+#: includes/Almanac.php
+msgid "Bu kategorideki ve alt kategorilerindeki yazılar almanaktır. Kategoriyi değiştirmek yazıları taşımaz; eski kategoride kalanlar almanak sayılmaz."
 msgstr ""
 
 #: assets/js/editor.js

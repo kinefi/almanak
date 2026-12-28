@@ -298,6 +298,12 @@ final readonly class Page {
 		return '' !== $url ? '<img src="' . esc_url( $url ) . '" alt="" loading="lazy">' : '';
 	}
 
+	/** The almanac category's description, banner picture included, as the category's own page would show it. */
+	private static function intro(): string {
+		$description = (string) term_description( Almanac::category() );
+		return '' !== trim( $description ) ? '<div class="almanak-dir-intro">' . $description . '</div>' : '';
+	}
+
 	/** Cards of every published almanac, newest year first. Those who manage others' posts also see unpublished ones. */
 	public static function directory(): string {
 		$years = [];
@@ -306,11 +312,11 @@ final readonly class Page {
 			$years[ self::year( $post ) ][] = $post;
 		}
 		if ( ! $years ) {
-			return '<p>' . esc_html__( 'Henüz yayımlanmış almanak yok.', 'almanak' ) . '</p>';
+			return self::intro() . '<p>' . esc_html__( 'Henüz yayımlanmış almanak yok.', 'almanak' ) . '</p>';
 		}
 		krsort( $years );
 
-		$html = '';
+		$html = self::intro();
 		foreach ( $years as $year => $posts ) {
 			$html .= '<section class="almanak-dir-year"><h2>' . esc_html( (string) $year ) . '</h2><div class="almanak-dir-grid">';
 			foreach ( $posts as $post ) {

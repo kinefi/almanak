@@ -27,7 +27,7 @@ final readonly class Blocks {
 
 	public function register_blocks(): void {
 		wp_register_script( 'almanak-editor', ALMANAK_PLUGIN_URL . 'assets/js/editor.js', [ 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-data', 'wp-core-data', 'wp-editor', 'wp-plugins', 'wp-i18n', 'wp-server-side-render', 'wp-html-entities' ], ALMANAK_VERSION, true );
-		wp_add_inline_script( 'almanak-editor', 'window.almanakCategory=' . Almanac::category() . ';', 'before' );
+		wp_add_inline_script( 'almanak-editor', 'window.almanakCategories=' . wp_json_encode( Almanac::categories() ) . ';', 'before' );
 		wp_set_script_translations( 'almanak-editor', 'almanak', ALMANAK_PLUGIN_DIR . 'languages' );
 		wp_register_style( 'almanak-editor', ALMANAK_PLUGIN_URL . 'assets/css/editor.css', [], ALMANAK_VERSION );
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.4] - 2026-12-28
+
+### Added
+- Settings → Reading: choose the almanac category.
+- Posts in its subcategories are almanacs too.
+- The directory shows the almanac category's description, banner picture included, above the cards.
+
 ## [0.5.3] - 2026-12-27
 
 ### Changed
