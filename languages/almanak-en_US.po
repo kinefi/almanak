@@ -35,6 +35,10 @@ msgstr "Almanac Footnotes"
 msgid "Almanak Dizini"
 msgstr "Almanac Directory"
 
+#: includes/Almanac.php
+msgid "Almanak Ekle"
+msgstr "Add Almanac"
+
 #: assets/js/editor.js
 msgid "Almanak Grafiği"
 msgstr "Almanac Chart"
@@ -46,6 +50,10 @@ msgstr "Almanac Card"
 #: assets/js/editor.js
 msgid "Almanak Tablosu"
 msgstr "Almanac Table"
+
+#: includes/Almanac.php includes/HtmlImport.php
+msgid "Almanak Yükle"
+msgstr "Upload Almanac"
 
 #: includes/HtmlImport.php
 msgid "Almanak dizinini aç"
@@ -290,10 +298,6 @@ msgstr "Appearance"
 #: assets/js/editor.js
 msgid "Gösterge açıklamaları"
 msgstr "Legend"
-
-#: includes/Almanac.php includes/HtmlImport.php
-msgid "HTML Yükle"
-msgstr "Upload HTML"
 
 #: includes/HtmlImport.php
 msgid "HTML sayfası olduğu gibi kalsın"
@@ -575,7 +579,7 @@ msgstr "Theme:"
 msgid "Turuncu"
 msgstr "Orange"
 
-#: includes/Almanac.php includes/Page.php templates/footer.php
+#: includes/Page.php templates/footer.php
 msgid "Tüm Almanaklar"
 msgstr "All Almanacs"
 
@@ -630,10 +634,6 @@ msgstr "Smaller text"
 #: assets/js/editor.js
 msgid "Yazı ekle"
 msgstr "Add article"
-
-#: includes/Almanac.php
-msgid "Yeni Almanak"
-msgstr "New Almanac"
 
 #: assets/js/editor.js
 msgid "Yeşil"

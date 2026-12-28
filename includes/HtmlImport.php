@@ -39,8 +39,8 @@ final readonly class HtmlImport {
 	}
 
 	public function menu(): void {
-		// Hidden page; the "Almanaklar" menu links to it.
-		add_submenu_page( 'options.php', __( 'HTML Yükle', 'almanak' ), __( 'HTML Yükle', 'almanak' ), 'unfiltered_html', self::PAGE, [ $this, 'render' ] );
+		// Hidden page; the almanac list links to it.
+		add_submenu_page( 'options.php', __( 'Almanak Yükle', 'almanak' ), __( 'Almanak Yükle', 'almanak' ), 'unfiltered_html', self::PAGE, [ $this, 'render' ] );
 	}
 
 	/**
@@ -295,7 +295,7 @@ final readonly class HtmlImport {
 		delete_transient( $key );
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'HTML Yükle', 'almanak' ); ?></h1>
+			<h1><?php esc_html_e( 'Almanak Yükle', 'almanak' ); ?></h1>
 			<?php if ( is_array( $results ) ) : ?>
 				<div class="notice notice-info">
 					<?php foreach ( $results as $result ) : ?>

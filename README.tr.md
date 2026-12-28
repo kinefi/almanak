@@ -15,7 +15,7 @@ Yıllık almanakları hazırlayıp yayımlamak için WordPress eklentisi. Her al
 
 ## Özellikler
 
-- **Almanaklar yazıdır:** hem **Yazılar** altında hem kendi **Almanaklar** menüsünde görünür, sitenizin adres yapısını kullanır, RSS akışında yer alır ve WP Statistics tarafından diğer yazılar gibi sayılır.
+- **Almanaklar yazıdır:** hem **Yazılar** altında hem **Yazılar → Almanaklar** listesinde görünür, sitenizin adres yapısını kullanır, RSS akışında yer alır ve WP Statistics tarafından diğer yazılar gibi sayılır.
 - **Yeni almanak:** kategori ve yedi bölümlük iskelet hazır gelir.
 - **Bloklar:** bölüm, sayı kartları, tablo, grafik, kronoloji, kart ızgarası, okuma, arşiv, dipnotlar ve dizin. Kronoloji ve arşivde filtreleme ve arama yapılabilir.
 - **HTML yükleme:** dosyaları ortam kütüphanesinden ya da bilgisayarınızdan seçip düzenlenebilir bloklara dönüştürün veya sayfayı olduğu gibi bırakın. Tanınmayan parçalar "Özel HTML" olarak kalır ve sonuçta listelenir.
@@ -35,7 +35,7 @@ Yıllık almanakları hazırlayıp yayımlamak için WordPress eklentisi. Her al
 
 1. [Son sürümden](https://github.com/kinefi/almanak/releases/latest) (**Assets** bölümü) `almanak-X.Y.Z.zip` dosyasını indirin ve **Eklentiler → Yeni Ekle → Eklenti Yükle** ile yükleyin.
 2. **Almanak** eklentisini etkinleştirin.
-3. **Almanaklar → Yeni Almanak** ile yazmaya başlayın ya da hazır dosyalar için **Almanaklar → HTML Yükle** ekranını kullanın.
+3. **Yazılar → Almanaklar** listesinde **Almanak Ekle** ile yazmaya başlayın ya da hazır HTML dosyaları için **Almanak Yükle** düğmesini kullanın.
 4. **Almanak künyesi** panelinden yılı, inceleme dönemini ve yayıncıyı girin. Özet, başlığın altında görünür.
 
 ## Bilinmesi gerekenler

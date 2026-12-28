@@ -28,6 +28,9 @@ final class Almanac {
 		add_action( 'init', [ $this, 'setup' ], 20 );
 		add_action( 'admin_init', [ $this, 'register_setting' ] );
 		add_action( 'admin_menu', [ $this, 'menu' ] );
+		add_filter( 'parent_file', [ $this, 'parent_file' ] );
+		add_filter( 'submenu_file', [ $this, 'submenu_file' ] );
+		add_action( 'admin_footer-edit.php', [ $this, 'list_buttons' ] );
 		add_action( 'pre_get_posts', [ $this, 'leave_out_of_home' ] );
 		add_filter( 'default_content', [ $this, 'start' ], 10, 2 );
 		add_action( 'template_redirect', [ $this, 'redirect_old_address' ], 1 );
@@ -158,25 +161,87 @@ final class Almanac {
 		}
 	}
 
-	/** An "Almanaklar" menu that lists only the almanac posts. */
-	public function menu(): void {
+	/** Admin address of the post list limited to almanacs; empty until the category exists. */
+	private static function list_file(): string {
 		$term = get_term( self::category(), 'category' );
-		if ( ! $term instanceof \WP_Term ) {
+		return $term instanceof \WP_Term ? 'edit.php?category_name=' . $term->slug : '';
+	}
+
+	/** One "Almanaklar" entry under Posts; adding and uploading are buttons on that list. */
+	public function menu(): void {
+		$list = self::list_file();
+		if ( '' !== $list ) {
+			add_submenu_page( 'edit.php', __( 'Almanaklar', 'almanak' ), __( 'Almanaklar', 'almanak' ), 'edit_posts', $list );
+		}
+	}
+
+	/** Whether the current admin screen belongs to the almanacs: their list, the upload page or one of them. */
+	private static function in_admin_section(): bool {
+		global $pagenow;
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only decides what is highlighted.
+		return match ( $pagenow ) {
+			'edit.php'     => self::is_list(),
+			'admin.php'    => HtmlImport::PAGE === ( $_GET['page'] ?? '' ),
+			'post-new.php' => ! empty( $_GET['almanak'] ),
+			'post.php'     => self::is( absint( $_GET['post'] ?? 0 ) ),
+			default        => false,
+		};
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+	}
+
+	/** Whether the post list is limited to almanacs, by the menu link or by the category filter. */
+	private static function is_list(): bool {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- Compared only.
+		$term = get_term( self::category(), 'category' );
+		return $term instanceof \WP_Term && 'post' === ( $_GET['post_type'] ?? 'post' )
+			&& ( ( $_GET['category_name'] ?? '' ) === $term->slug || (int) ( $_GET['cat'] ?? 0 ) === $term->term_id );
+		// phpcs:enable
+	}
+
+	public function parent_file( ?string $file ): ?string {
+		global $pagenow, $plugin_page;
+		if ( ! self::in_admin_section() ) {
+			return $file;
+		}
+		if ( 'admin.php' === $pagenow ) {
+			// The upload page is registered as hidden; without this WordPress looks its parent up again and finds none.
+			$plugin_page = self::list_file(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		}
+		return 'edit.php';
+	}
+
+	public function submenu_file( ?string $file ): ?string {
+		return self::in_admin_section() ? self::list_file() : $file;
+	}
+
+	/**
+	 * The almanac list gets its own heading and "Almanak Ekle" / "Almanak Yükle" buttons in place of "Add Post".
+	 * WordPress has no hook for the buttons beside the heading, so they are set in the page.
+	 */
+	public function list_buttons(): void {
+		if ( ! self::is_list() ) {
 			return;
 		}
-		$list = 'edit.php?category_name=' . $term->slug;
-		add_menu_page( __( 'Almanaklar', 'almanak' ), __( 'Almanaklar', 'almanak' ), 'edit_posts', $list, '', self::menu_icon(), 6 );
-		add_submenu_page( $list, __( 'Tüm Almanaklar', 'almanak' ), __( 'Tüm Almanaklar', 'almanak' ), 'edit_posts', $list );
-		add_submenu_page( $list, __( 'Yeni Almanak', 'almanak' ), __( 'Yeni Almanak', 'almanak' ), 'edit_posts', 'post-new.php?almanak=1' );
-		add_submenu_page( $list, __( 'HTML Yükle', 'almanak' ), __( 'HTML Yükle', 'almanak' ), 'unfiltered_html', 'admin.php?page=' . HtmlImport::PAGE );
+		$data = [
+			'title'  => __( 'Almanaklar', 'almanak' ),
+			'add'    => __( 'Almanak Ekle', 'almanak' ),
+			'addUrl' => admin_url( 'post-new.php?almanak=1' ),
+			'upload' => current_user_can( 'unfiltered_html' ) ? __( 'Almanak Yükle', 'almanak' ) : '',
+			'upUrl'  => admin_url( 'admin.php?page=' . HtmlImport::PAGE ),
+		];
+		wp_print_inline_script_tag(
+			'( ( d ) => {'
+			. 'const h = document.querySelector( ".wrap .wp-heading-inline" ); if ( ! h ) { return; }'
+			. 'h.textContent = d.title;'
+			. 'let add = document.querySelector( ".wrap .page-title-action" );'
+			. 'if ( ! add ) { add = document.createElement( "a" ); add.className = "page-title-action"; h.after( add ); }'
+			. 'add.href = d.addUrl; add.textContent = d.add;'
+			. 'if ( d.upload ) { const up = add.cloneNode(); up.href = d.upUrl; up.textContent = d.upload; add.after( " ", up ); }'
+			. '} )( ' . wp_json_encode( $data, JSON_HEX_TAG ) . ' );'
+		);
 	}
 
-	/** WordPress recolours an SVG passed this way to match the admin colour scheme. */
-	private static function menu_icon(): string {
-		return 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( ALMANAK_PLUGIN_DIR . 'assets/menu-icon.svg' ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Required format of menu icons.
-	}
-
-	/** "Yeni Almanak" opens a post in the category, with the sections already in place. */
+	/** "Almanak Ekle" opens a post in the category, with the sections already in place. */
 	public function start( string $content, \WP_Post $post ): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only fills the new draft that core is creating.
 		if ( 'post' !== $post->post_type || empty( $_GET['almanak'] ) ) {

@@ -1,6 +1,6 @@
 # English translations, keyed by the Turkish source string.
 T = {
-    'HTML Yükle': 'Upload HTML', 'UTF-8 bir HTML dosyası değil.': 'Not a UTF-8 HTML file.',
+    'Almanak Yükle': 'Upload Almanac', 'Almanak Ekle': 'Add Almanac', 'UTF-8 bir HTML dosyası değil.': 'Not a UTF-8 HTML file.',
     'Bu işlem için yetkiniz yok.': 'You are not allowed to do this.',
     'Dosya yüklenemedi (boyut sınırı aşılmış olabilir).': 'The file could not be uploaded (it may exceed the size limit).',
     'Hazır HTML almanaklarını ortam kütüphanesinden ya da bilgisayarınızdan seçin. Her biri olduğu gibi yayımlanır ve dizine eklenir. Aynı adlı dosyayı yeniden eklerseniz almanak güncellenir.': 'Choose ready-made HTML almanacs from the media library or your computer. Each is published as it is and added to the directory. Adding a file with the same name again updates the almanac.',
@@ -8,7 +8,7 @@ T = {
     'Tümünü seç': 'Select all', 'eklendi (yeniden seçerseniz güncellenir)': 'added (select again to update)',
     'Ortam kütüphanesinde HTML dosyası yok.': 'There are no HTML files in the media library.', 'Ortam dosyası sunucuda okunamadı.': 'The media file could not be read on the server.', 'Almanak dizinini aç': 'Open the almanac directory',
     'Bu almanak yüklenen HTML dosyasından gösterilir; buradaki metin sayfada görünmez. Güncellemek için dosyayı yeniden yükleyin.': 'This almanac is shown from the uploaded HTML file; the text here does not appear on the page. Upload the file again to update it.',
-    'Almanaklar': 'Almanacs', 'Almanak': 'Almanac', 'Yeni Almanak': 'New Almanac', 'Yeni Almanak Ekle': 'Add New Almanac',
+    'Almanaklar': 'Almanacs', 'Almanak': 'Almanac', 'Yeni Almanak Ekle': 'Add New Almanac',
     'Almanağı Düzenle': 'Edit Almanac', 'Tüm Almanaklar': 'All Almanacs', 'Almanağı Görüntüle': 'View Almanac',
     'Almanak Ara': 'Search Almanacs', 'Almanak bulunamadı.': 'No almanacs found.',
     'Sunuş / Editoryal Giriş': 'Foreword / Editorial', 'Sunuş': 'Foreword', 'Bölüm I': 'Part I', 'Bölüm II': 'Part II',

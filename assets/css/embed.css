@@ -203,6 +203,8 @@
 .almanak-embed .almanak-adjacent .almanak-next { grid-column: 1; }
 }
 .almanak-embed .article-content figure.wp-block-image img { cursor: zoom-in; }
+/* Column headings: "--ink" is the text colour here, so the dark band of the standalone design would be white on white. */
+.almanak-embed.almanak-embed th { background: var(--bg-subtle); color: inherit; }
 .almanak-embed .almanak-lead { font-size: 1.15em; opacity: .85; }
 .almanak-embed .almanak-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .85em; border-block: 1px solid var(--border); padding-block: 10px; }
 .almanak-embed .almanak-nav { position: sticky; top: var(--almanak-top, var(--wp-admin--admin-bar--height, 0px)); z-index: 20; background: var(--almanak-surface, var(--wp--preset--color--base, #fff)); border-block: 1px solid var(--border); margin-block: 20px 28px; }

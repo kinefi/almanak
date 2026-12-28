@@ -15,7 +15,7 @@ A WordPress plugin for writing and publishing yearly almanacs. Every almanac is 
 
 ## Features
 
-- **Almanacs are posts:** they appear under Posts and under their own **Almanaklar** menu, follow your permalink structure, are part of the RSS feed and are counted by WP Statistics like any post.
+- **Almanacs are posts:** they appear under Posts and under **Posts → Almanaklar**, follow your permalink structure, are part of the RSS feed and are counted by WP Statistics like any post.
 - **New almanac:** starts with the category and a seven-section skeleton.
 - **Blocks:** section, stat cards, table, chart, chronology, card grid, reading, archive, notes and directory. Chronologies and archives can be filtered and searched.
 - **HTML upload:** pick files from the media library or your computer and convert them into editable blocks, or keep a page as it is. Parts that are not recognised stay as Custom HTML and are listed in the result.
@@ -35,7 +35,7 @@ A WordPress plugin for writing and publishing yearly almanacs. Every almanac is 
 
 1. Download `almanak-X.Y.Z.zip` from the [latest release](https://github.com/kinefi/almanak/releases/latest) (**Assets**) and upload it with **Plugins → Add New → Upload Plugin**.
 2. Activate **Almanak**.
-3. Start with **Almanaklar → Yeni Almanak** (new almanac), or **Almanaklar → HTML Yükle** (upload HTML) for ready-made files.
+3. Open **Posts → Almanaklar** and use **Almanak Ekle** (add almanac), or **Almanak Yükle** (upload almanac) for ready-made HTML files.
 4. In the **Almanak künyesi** (almanac details) panel, enter the year, the period covered and the publisher. The excerpt appears under the title.
 
 ## Good to know

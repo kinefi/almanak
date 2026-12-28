@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.3] - 2026-12-27
+
+### Changed
+- The separate "Almanaklar" menu is now one entry under Posts. Its list has "Almanak Ekle" (add) and "Almanak Yükle" (upload) buttons.
+
+### Fixed
+- Table column headings are visible in the site theme; they showed as an empty white row.
+
 ## [0.5.2] - 2026-12-27
 
 ### Fixed
