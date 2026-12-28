@@ -181,7 +181,7 @@ final class Almanac {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only decides what is highlighted.
 		return match ( $pagenow ) {
 			'edit.php'     => self::is_list(),
-			'admin.php'    => HtmlImport::PAGE === ( $_GET['page'] ?? '' ),
+			'admin.php'    => HtmlImport::PAGE === sanitize_key( wp_unslash( $_GET['page'] ?? '' ) ),
 			'post-new.php' => ! empty( $_GET['almanak'] ),
 			'post.php'     => self::is( absint( $_GET['post'] ?? 0 ) ),
 			default        => false,
