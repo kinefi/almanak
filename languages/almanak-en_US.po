@@ -103,10 +103,6 @@ msgstr "Use the + below to add a card."
 msgid "Alttaki + ile yeni olay ekleyin."
 msgstr "Use the + below to add an event."
 
-#: includes/Almanac.php
-msgid "Ana sayfada diğer yazılarla birlikte göster"
-msgstr "Show on the home page with other posts"
-
 #: includes/Blocks.php
 msgid "Ara:"
 msgstr "Search:"

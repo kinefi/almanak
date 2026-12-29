@@ -103,10 +103,6 @@ msgstr ""
 msgid "Alttaki + ile yeni olay ekleyin."
 msgstr ""
 
-#: includes/Almanac.php
-msgid "Ana sayfada diğer yazılarla birlikte göster"
-msgstr ""
-
 #: includes/Blocks.php
 msgid "Ara:"
 msgstr ""

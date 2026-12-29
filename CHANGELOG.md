@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.5] - 2026-12-29
+
+### Removed
+- The "show on the home page" setting. Almanacs stay out of the latest posts; home page lists that select the category show them.
+
 ## [0.5.4] - 2026-12-28
 
 ### Added

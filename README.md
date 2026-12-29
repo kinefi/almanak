@@ -41,7 +41,7 @@ A WordPress plugin for writing and publishing yearly almanacs. Every almanac is 
 ## Good to know
 
 - The almanac category can be changed under **Settings → Reading**. Changing it does not move posts.
-- Almanacs are hidden from the home page. You can show them under **Settings → Reading**.
+- Almanacs are left out of the latest posts on the home page. A home page block or list that selects the almanac category shows them.
 - Author and date are not shown on almanacs.
 - Only users with the `unfiltered_html` capability can upload HTML.
 - Uploading a file with the same name again **replaces the content** of that almanac with the file's, so edits made in the editor are lost.

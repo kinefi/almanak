@@ -41,7 +41,7 @@ Yıllık almanakları hazırlayıp yayımlamak için WordPress eklentisi. Her al
 ## Bilinmesi gerekenler
 
 - Almanak kategorisi **Ayarlar → Okuma** altından değiştirilebilir. Değiştirmek yazıları taşımaz.
-- Almanaklar ana sayfada görünmez; **Ayarlar → Okuma** altından açılabilir.
+- Almanaklar ana sayfadaki son yazılar arasında görünmez. Ana sayfada almanak kategorisini seçen bir blok ya da liste onları gösterir.
 - Almanaklarda yazar ve tarih gösterilmez.
 - HTML yalnızca "filtrelenmemiş HTML" (`unfiltered_html`) yetkisi olanlar tarafından yüklenebilir.
 - Aynı adlı dosyayı yeniden yüklemek almanağın **içeriğini dosyadakiyle değiştirir**; editörde yaptığınız değişiklikler kaybolur.

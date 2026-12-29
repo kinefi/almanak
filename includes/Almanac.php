@@ -13,7 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * feeds and statistics working for it; this class adds what sets it apart.
  */
 final class Almanac {
-	public const IN_HOME  = 'almanak_in_home';
 	public const STYLE    = 'almanak_style';
 	public const CATEGORY = 'almanak_category';
 	public const PAGE     = 'almanak_page';
@@ -146,7 +145,7 @@ final class Almanac {
 		}
 	}
 
-	/** Lists on the home page leave almanacs out unless the setting says otherwise. */
+	/** Lists on the home page leave almanacs out; lists that ask for categories are left alone. */
 	public function leave_out_of_home( \WP_Query $query ): void {
 		if ( is_admin() ) {
 			return;
@@ -154,7 +153,7 @@ final class Almanac {
 		if ( $query->is_main_query() ) {
 			$this->front = $query->is_home() || ( (int) $query->get( 'page_id' ) && (int) $query->get( 'page_id' ) === (int) get_option( 'page_on_front' ) );
 		}
-		if ( ! $this->front || $query->is_feed() || get_option( self::IN_HOME ) || ! self::category() ) {
+		if ( ! $this->front || $query->is_feed() || ! self::category() ) {
 			return;
 		}
 		// Leave queries alone that ask for particular posts or categories, the almanac directory among them.
@@ -313,20 +312,6 @@ final class Almanac {
 					]
 				);
 				echo '<p class="description">' . esc_html__( 'Bu kategorideki ve alt kategorilerindeki yazılar almanaktır. Kategoriyi değiştirmek yazıları taşımaz; eski kategoride kalanlar almanak sayılmaz.', 'almanak' ) . '</p>';
-			},
-			'reading'
-		);
-		register_setting( 'reading', self::IN_HOME, [ 'type' => 'boolean', 'default' => false, 'sanitize_callback' => 'rest_sanitize_boolean' ] );
-		add_settings_field(
-			self::IN_HOME,
-			__( 'Almanaklar', 'almanak' ),
-			static function (): void {
-				printf(
-					'<label><input type="checkbox" name="%1$s" value="1" %2$s /> %3$s</label>',
-					esc_attr( self::IN_HOME ),
-					checked( (bool) get_option( self::IN_HOME ), true, false ),
-					esc_html__( 'Ana sayfada diğer yazılarla birlikte göster', 'almanak' )
-				);
 			},
 			'reading'
 		);
